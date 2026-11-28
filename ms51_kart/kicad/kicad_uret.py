@@ -199,7 +199,7 @@ def build(libdir):
 
     sch = ['kicad_sch', ['version', 20250114], ['generator', Q('eeschema')], ['generator_version', Q('9.0')],
            ['uuid', root], ['paper', Q('A3')],
-           ['title_block', ['title', Q('MS51 Geliştirme Kartı')], ['rev', Q('C')],
+           ['title_block', ['title', Q('MS51 Geliştirme Kartı')], ['rev', Q('D')],
             ['comment', 1, Q('MS51PC0AE: ICP ile bir kez bootloader, sonra USB ile yükleme')]],
            ['lib_symbols', *lib_syms.values()],
            *items,

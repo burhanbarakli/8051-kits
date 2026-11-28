@@ -70,6 +70,7 @@ HEADERLAR = {
     'J6 ICP': (38.5, 37.8, 5, 'x+'), 'J2 P0': (68.0, 3.5, 10, 'x-'),   # Rev C: J6 MCU'nun altında
     'J3 P1': (80.5, 11.0, 10, 'y+'),
     'J5 P2': (24.0, 46.5, 8, 'x+'), 'J4 P3': (47.5, 46.5, 10, 'x+'),
+    'JP1 LED': (61.5, 39.5, 2, 'x+'),   # Rev D: LED jumper'ı, kapak yarıktan cımbızla çıkarılır
 }
 USB_Y, USB_Z = PCB_H - 25.0, PCB_T + 1.63   # USB-C ağız merkezi (kılıf 3.26 mm)
 USB_W, USB_H, USB_R = 13.0, 7.4, 2.5        # kablo ucunun kalıbı içeri girebilsin
@@ -120,7 +121,7 @@ def alt_tabla():
     for cx, cy in ((10, 10), (PCB_W - 10, 10), (10, PCB_H - 10), (PCB_W - 10, PCB_H - 10)):
         t = t.cut(silindir(cx, cy, Z0 - 0.1, Z0 + 0.6, 10.5))
     yazi = None
-    for metin, dy, boy in (('MS51 Gelistirme Karti', 3.0, 4.0), ('MS51PC0AE  Rev B', -3.0, 3.0)):
+    for metin, dy, boy in (('MS51 Gelistirme Karti', 3.0, 4.0), ('MS51PC0AE  Rev D', -3.0, 3.0)):
         w = (cq.Workplane('XY').workplane(offset=Z0).center(PCB_W / 2, PCB_H / 2 + dy)
              .transformed(rotate=(180, 0, 0))
              .text(metin, boy, -0.6, combine=False, halign='center', valign='center'))
@@ -166,6 +167,7 @@ YAZILAR = [  # (metin, KiCad x, y, boy, hizalama, açı)
     ('P3.0 - P3.7', (47.5 + 70.36) / 2, 42.7, 2.6, 'center', 0),
     ('RESET', 12.0, 37.6, 2.6, 'center', 0), ('USER', 72.0, 34.6, 2.6, 'center', 0),
     ('PWR', 10.0, 7.0, 2.2, 'center', 0), ('L', 61.0, 33.0, 2.6, 'left', 0),
+    ('LED', 61.5 + P / 2, 36.4, 1.8, 'center', 0),
     ('USB', 4.0, 25.0, 2.4, 'center', -90),
     ('MS51PC0AE', 46.0, 21.0, 3.6, 'center', 0), ('8051 / 32K flash', 46.0, 26.0, 2.4, 'center', 0),
 ]

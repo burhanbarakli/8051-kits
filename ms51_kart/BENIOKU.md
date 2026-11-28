@@ -1,4 +1,4 @@
-# MS51 geliştirme kartı (Rev C)
+# MS51 geliştirme kartı (Rev D)
 
 Nuvoton **MS51PC0AE** ile 8051 geliştirme kartı.
 - **MCU:** 1T 8051, 32K flash, 2K XRAM, 12 bit ADC, 6 kanal PWM. Kartta 24 MHz kristal var (Rev C).
@@ -19,8 +19,8 @@ STC12 kartından (`../donanim`) en önemli farkı şu: MS51 fabrikadan bootloade
 | Bootloader'a giriş | MCU'nun gücü kesilip verilmeli (Q1–Q3 + ISP butonu) | Her reset'te çalışır. CH340'ın DTR'si reset atar |
 | Kristal | 11.0592 MHz | 24 MHz (Y2, P0.0/P0.1) |
 | P0 pull-up dizisi | Var (P0 açık-drain) | Yok (portlar push-pull/quasi ayarlanabilir) |
-| Parça sayısı | 44 | 38 (CH340G seçeneğiyle 41) |
-| Malzeme, kart başına (LCSC) | 4.34 $ | 2.81 $ (Rev B; Rev C'nin 8 yeni parçası eklenmedi) |
+| Parça sayısı | 44 | 40 (CH340G seçeneğiyle 43) ve 1 jumper kapağı |
+| Malzeme, kart başına (LCSC) | 4.34 $ | 2.81 $ (Rev B; Rev C ve D'nin yeni parçaları eklenmedi) |
 | Türkiye'de MCU | Yok | **Özdisan**: MS51PC0AE-TR, 40.05 TL + KDV, 16 bin adet stok |
 
 ## Devre
@@ -32,7 +32,7 @@ STC12 kartından (`../donanim`) en önemli farkı şu: MS51 fabrikadan bootloade
 | Kristal | Y2, C10, C11 | 24 MHz (12 pF yüklü, ±10 ppm) XIN = P0.0 (pin 23), XOUT = P0.1 (pin 24). Yük kondansatörleri 18 pF: 2 × (12 − ~3 pF kaçak kapasite). Bu iki pin header'a çıkmaz |
 | Reset | R6, C12, C7, R7, D1, SW1 | RST 10k ile +5V'a çekili, 100 nF (C12) ile GND'ye. DTR → 1 µF (C7) → 1k → RST: port açılınca kısa bir reset darbesi gider (Arduino'daki gibi); RST ≈ 0,45 V'a iner ve ≈ 11 ms'de geri kalkar. D1, darbe bitince RST'nin +5V'u aşmasını engeller. SW1 = RESET |
 | ICP | J6, R9–R12 | Nu-Link bağlantısı, MCU'nun hemen altında. Sıra: **1 = +5V, 2 = DAT (P1.6), 3 = CLK (P0.2), 4 = RST, 5 = GND**. DAT ve CLK'ta MCU tarafında 100k pull-up (R9, R10), header tarafında 100 Ω seri direnç (R11, R12) |
-| Kullanıcı | LED2 (P1.2, aktif düşük), SW2 (P3.0/INT0 → GND) | LED2, PWM0_CH0 pininde; parlaklık ayarı denenebilir |
+| Kullanıcı | LED2, R8, JP1; SW2, R13 | LED2 aktif düşük: +5V → R8 → LED2 → **JP1** → P1.2 (PWM0_CH0; parlaklık ayarı denenebilir). JP1'in kapağı çıkarılınca LED devreden ayrılır. SW2: P3.0/INT0 → **R13 (1k)** → buton → GND |
 
 ### CH340C ya da CH340G (Rev B)
 
@@ -63,6 +63,17 @@ Bir meslektaşın incelemesindeki öneriler uygulandı:
 
 **Not:** Datasheet HIRC'in fabrika ayarlı ve "tüm koşullarda ±%2" olduğunu söylüyor (MS51 32K TRM Rev 1.01, §6.2.1, s. 211); incelemedeki ±%10 bunun üstünde. Kristal yine de UART ve zamanlama doğruluğu için yerinde.
 
+### Rev D değişiklikleri
+
+Kullanıcı LED'i ve butonunun pinleri (P1.2, P3.0) başka işlerde de güvenle kullanılabilsin diye:
+
+| Değişiklik | Neden |
+|---|---|
+| SW2 ile P3.0 arasına 1k seri direnç (R13) | P3.0 push-pull çıkış yapılıp HIGH verilirken butona basılırsa pin doğrudan GND'ye kısa devre oluyordu. Şimdi akım ≈ 5 mA ile sınırlı. Giriş olarak basınca pin yine ≈ 0 V görür |
+| LED2 ile P1.2 arasına 2 pinli jumper (JP1) | Kapak takılıyken LED eskisi gibi çalışır. Çıkarılınca P1.2 tamamen serbest kalır: giriş olarak kullanırken dışarıdaki devre LED'in ≈ 3 mA'ini çekmek zorunda kalmaz |
+
+JP1 LED'in sağ altında, kapakta onun için de bir yarık var. Jumper kapağı yarıktan cımbızla takılıp çıkarılabilir.
+
 ### Header'lar
 
 | Header | Pinler (1 → son) |
@@ -75,8 +86,8 @@ Bir meslektaşın incelemesindeki öneriler uygulandı:
 Ortak kullanılan pinler:
 - **P0.6 / P0.7:** USB-UART hattı (TXD/RXD). Program çalışırken başka iş için kullanılabilir, ama yükleme sırasında üzerlerine bir şey bağlı olmamalı.
 - **P0.2 / P1.6:** ICP hattı. Bootloader yüklenirken üzerlerine bir şey bağlı olmamalı.
-- **P1.2:** Kullanıcı LED'i.
-- **P3.0:** USER butonu.
+- **P1.2:** Kullanıcı LED'i. JP1 takılıyken pin LOW olunca LED yanar; JP1 çıkarılınca pin serbest.
+- **P3.0:** USER butonu, R13 (1k) üzerinden. Basılınca pin LOW olur; çıkış olarak kullanırken basılsa da pin zarar görmez.
 
 **ADC kanalları:**
 
@@ -107,7 +118,7 @@ Bundan sonra kart USB-C ile takılıp web yükleyicide "Nuvoton MS51" seçilerek
 
 | Dosya | Ne |
 |---|---|
-| `kicad/ms51_kart.kicad_pro` | KiCad projesi. Rev C, **KiCad 10** ile üretildi; KiCad 9 açamaz |
+| `kicad/ms51_kart.kicad_pro` | KiCad projesi. Rev D, **KiCad 10** ile üretildi; KiCad 9 açamaz |
 | `kicad/ms51_kart.kicad_sch`, `.pdf` | Şema |
 | `kicad/ms51_kart.kicad_pcb` | PCB: yollar çizildi, iki katmanda GND dökümü var |
 | `kicad/ms51.kicad_sym`, `sym-lib-table` | MS51PC0AE sembolü. KiCad'in kendi kütüphanesinde Nuvoton yok |
@@ -123,20 +134,20 @@ Bundan sonra kart USB-C ile takılıp web yükleyicide "Nuvoton MS51" seçilerek
 ## Doğrulama (KiCad 10.0.8)
 
 - **ERC:** 0 hata, 0 uyarı.
-- **Netlist:** KiCad'in netlist'i `kart_tanim.py` ile birebir aynı: 48 net, 170 bağlantı.
+- **Netlist:** KiCad'in netlist'i `kart_tanim.py` ile birebir aynı: 50 net, 174 bağlantı.
 - **DRC:** 0 ihlal, 0 bağlanmamış nokta, şemayla 0 eşleşme hatası.
 - **Yollar:**
-  - Freerouting 1.9.0 ile çizildi: 518 yol parçası ve 31 via.
+  - Freerouting 1.9.0 ile çizildi: 493 yol parçası ve 31 via. Freerouting her çalıştırmada biraz farklı sonuç verebilir; DRC'yi her seferinde yeniden çalıştırın.
   - Sinyal yolları 0.25 mm, +5V ve VBUS 0.4 mm. Aralık en az 0.2 mm.
   - Yönlendirme sırasında kart kenarlarında 0.8 mm'lik via ve yol yasağı kullanıldı (Freerouting kenar payını bilmiyor).
   - USB-C'nin iki yüzündeki D+/D- pad'lerini birleştiren köprüler (A6-B6, A7-B7) `yol_uret.py` tarafından önceden çiziliyor; Freerouting KiCad 10 kütüphanesiyle A6'yı bağlayamadı.
-  - 215 GND dikiş viası eklendi. Parçaların altına konmadı; iki katmana birden bağlanamayanlar silindi.
+  - 194 GND dikiş viası eklendi. Parçaların altına konmadı; iki katmana birden bağlanamayanlar silindi.
 
 **Doğrulanmayanlar:**
 - **Donanım:** Kart üretilmedi, gerçek donanımda denenmedi.
 - **Reset ile ICP etkileşimi:** Rev C'de RST'de 100 nF (C12) ve DTR kuplajı 1 µF (C7) var. Nu-Link RST'yi bu yükle sürebilmeli, ama denenmedi. Sorun çıkarsa programlarken R7 sökülebilir.
 - **Kristal:** 24 MHz kristalin bu yük kondansatörleriyle başladığı ve HXT kazanç ayarı (XTLCON.HXSG) gerçek kartta denenmedi. Kristalin datasheet'indeki pad dizilimi (1-3 kristal, 2-4 kılıf) kontrol edilmedi; YXC 3225 kristallerinin olağan dizilimi varsayıldı.
-- **Rev C parçalarının LCSC stok ve fiyatı** okunamadı (C70590, C1647, C25803, C22775, C15849); sipariş öncesi bakın.
+- **Rev C parçalarının LCSC stok ve fiyatı** okunamadı (C70590, C1647, C25803, C22775, C15849); sipariş öncesi bakın. Rev D'de yeni LCSC parçası yok (R13 mevcut 1k ile aynı); jumper kapağının fiyatı yazılmadı.
 - **Bootloader ve web yükleyici:** Yazıldı ve SDCC ile derlendi (`bootloader/`, `../yukleyici/nuvoton.js`). Protokol kodu, bilgisayarda yükleyiciye karşı uçtan uca test edildi; 11 test geçti. MS51'e özel donanım kodu (`hal_ms51.c`) gerçek çipte henüz çalıştırılmadı.
 
 ## Maliyet ve tedarik

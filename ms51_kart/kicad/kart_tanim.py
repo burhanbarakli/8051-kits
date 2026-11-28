@@ -1,4 +1,4 @@
-"""MS51 geliştirme kartı (Rev C): parça ve bağlantı tanımı.
+"""MS51 geliştirme kartı (Rev D): parça ve bağlantı tanımı.
 
 Tek kaynak budur. ms51_sembol.py MCU sembolünü, kicad_uret.py şemayı, pcb_uret.py
 PCB'yi bu dosyadan üretir; ../BOM.csv ile aynı devreyi tarif eder.
@@ -27,6 +27,12 @@ Rev C (bir meslektaşın incelemesinden sonra):
   - Reset: RST'ye 100 nF (C12). Önerilen 10 uF konmadı: DTR'den gelen otomatik reset
     darbesini (C7 üzerinden) yutardı. C7 bu yüzden 100 nF'tan 1 uF'a çıktı; DTR inince
     RST ~0,45 V'a iner, ~11 ms'de (10k x 1,1 uF) geri kalkar.
+
+Rev D (kullanıcı LED'i ve butonunun pinleri serbest kullanılabilsin diye):
+  - USER butonu (SW2) ile P3.0 arasına 1k seri direnç (R13). P3.0 push-pull HIGH iken
+    butona basılırsa pin GND'ye kısa devre olmasın: akım ~5 mA ile sınırlanır.
+  - LED2 ile P1.2 arasına 2 pinli jumper (JP1). Kapak takılıyken LED çalışır; çıkarılınca
+    P1.2 tamamen serbest kalır (giriş olarak kullanırken LED akımı çekilmez).
 """
 
 FP_R = 'Resistor_SMD:R_0603_1608Metric'
@@ -163,8 +169,13 @@ PARTS = [
     ('C10', 'Device:C', '18pF', FP_C, 'C1647', two('XIN', 'GND'), (116.84, 187.96)),
     ('C11', 'Device:C', '18pF', FP_C, 'C1647', two('XOUT', 'GND'), (137.16, 187.96)),
     ('R8', 'Device:R', '1k', FP_R, 'C21190', two('+5V', 'LED2_A'), (157.48, 149.86)),
-    ('LED2', 'Device:LED', 'L kırmızı', FP_LED, 'C2286', {'1': 'P1.2', '2': 'LED2_A'}, (157.48, 165.1)),
-    ('SW2', 'Switch:SW_Push', 'USER', FP_SW, 'C318884', two('P3.0', 'GND'), (177.8, 149.86)),
+    ('LED2', 'Device:LED', 'L kırmızı', FP_LED, 'C2286', {'1': 'LED2_K', '2': 'LED2_A'}, (157.48, 165.1)),
+    # Rev D: LED'i P1.2'den ayırmak için jumper (kapak takılı = LED bağlı)
+    ('JP1', 'Connector_Generic:Conn_01x02', 'LED', FP_HDR.format(2), 'C2337', two('LED2_K', 'P1.2'),
+     (157.48, 180.34)),
+    ('SW2', 'Switch:SW_Push', 'USER', FP_SW, 'C318884', two('SW2_A', 'GND'), (177.8, 149.86)),
+    # Rev D: buton seri direnci; P3.0 çıkış (HIGH) iken basılırsa kısa devreyi önler
+    ('R13', 'Device:R', '1k', FP_R, 'C21190', two('SW2_A', 'P3.0'), (177.8, 165.1)),
     ('J2', 'Connector_Generic:Conn_01x10', 'P0', FP_HDR.format(10), 'C2337', P0_PINS, (208.28, 187.96)),
     ('J3', 'Connector_Generic:Conn_01x10', 'P1', FP_HDR.format(10), 'C2337', P1_PINS, (241.3, 187.96)),
     ('J4', 'Connector_Generic:Conn_01x10', 'P3', FP_HDR.format(10), 'C2337', P3_PINS, (274.32, 187.96)),
@@ -184,5 +195,5 @@ NOTES = [
     ((172.72, 88.9), 'Y1, C8, C9: yalnızca CH340G takılırsa'),
     ((241.3, 30.48), '3. Reset (DTR ile otomatik)'),
     ((322.58, 30.48), '4. ICP (Nu-Link): 100k pull-up, 100R seri'),
-    ((25.4, 116.84), '5. MS51PC0AE, 24 MHz kristal (Y2), kullanıcı LED (P1.2/PWM) ve buton (P3.0/INT0), header\'lar'),
+    ((25.4, 116.84), '5. MS51PC0AE, 24 MHz kristal (Y2), kullanıcı LED (P1.2, JP1 ile ayrılır) ve buton (P3.0, R13 seri), header\'lar'),
 ]

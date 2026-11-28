@@ -44,6 +44,7 @@ MCU_X, MCU_Y = 50.0, 25.0
 #  - Rev C: ICP header'ı (J6) MCU'nun hemen altında; pull-up'lar (R9, R10) MCU'ya, seri dirençler
 #    (R11, R12) header'a yakın. 24 MHz kristal (Y2) ve yük kondansatörleri (C10, C11) MCU'nun sağ
 #    üstünde, XIN/XOUT (pin 23/24) yanında. RST kondansatörü (C12) pin 1'in solunda.
+#  - Rev D: LED jumper'ı (JP1) LED2'nin sağ altında, buton seri direnci (R13) SW2'nin solunda.
 YERLESIM = {
     'J1': (4.2, 25.0, 270),
     'R1': (8.0, 17.0, 0),
@@ -82,6 +83,8 @@ YERLESIM = {
     'LED2': (59.0, 33.0, 90),
     'R8': (59.0, 37.0, 90),
     'SW2': (72.0, 39.0, 0),
+    'JP1': (61.5, 39.5, 90),                 # Rev D: LED jumper'ı, pin 1 (LED) solda, pin 2 (P1.2) sağda
+    'R13': (66.8, 39.0, 90),                 # Rev D: USER butonu seri direnci, SW2'nin solunda
     'J2': (68.0, HDR_TOP, 270),              # P0: pin 1 (P0.0) sağda, sola doğru
     'J3': (HDR_SAG, 11.0, 0),                # P1: sağ kenarda, pin 1 (P1.0) üstte
     'J5': (24.0, HDR_BOT, 90),               # P2: pin 1 (RST) solda
@@ -89,12 +92,12 @@ YERLESIM = {
 }
 
 # Referans yazısı varsayılan yerine (parçanın üstü) konacak olanlar: kart koordinatı
-REF_KONUM = {'R9': (54.6, 35.2), 'R10': (54.6, 37.2)}
+REF_KONUM = {'R9': (54.6, 35.2), 'R10': (54.6, 37.2), 'JP1': (62.77, 42.6), 'R13': (66.8, 36.0)}
 
 DELIKLER = [(3.5, 3.5), (BOARD_W - 3.5, 3.5), (3.5, BOARD_H - 3.5), (BOARD_W - 3.5, BOARD_H - 3.5)]
 
 YAZILAR = [  # (x, y, metin[, açı]) ön serigrafi
-    (12.0, 46.0, 'RESET'), (72.0, 43.2, 'USER'), (10.0, 6.0, 'PWR'), (61.3, 33.0, 'L'),
+    (12.0, 46.0, 'RESET'), (72.0, 43.2, 'USER'), (10.0, 6.0, 'PWR'), (61.3, 33.0, 'L'), (62.77, 37.2, 'LED'),
     (38.5 + 2 * P, 40.3, '5V DAT CLK RST GND'), (38.5 + 2 * P, 41.8, 'ICP (Nu-Link)'),
     (68.0 - 4.5 * P, HDR_TOP + 2.6, 'P0.7 - P0.2'), (68.0 - 0.5 * P, HDR_TOP + 2.6, 'XT'),
     (HDR_SAG - 2.8, 11.0 + 4.5 * P, 'P1.0 - P1.7', 90),

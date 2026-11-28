@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "MS51 Geliştirme Kartı")
-		(rev "C")
+		(rev "D")
 		(comment 1 "MS51PC0AE: ICP ile bir kez bootloader, sonra USB ile yükleme"))
 	(lib_symbols
 		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
@@ -2711,6 +2711,117 @@
 							(font
 								(size 1.27 1.27))))
 					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27))))))
+			(embedded_fonts no))
+		(symbol "Connector_Generic:Conn_01x02"
+			(pin_names
+				(offset 1.016)
+				(hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "Value" "Conn_01x02"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27))))
+			(symbol "Conn_01x02_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default))
+					(fill
+						(type background)))
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default))
+					(fill
+						(type none)))
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default))
+					(fill
+						(type none)))
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)))))
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27))))
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27))))))
@@ -6002,7 +6113,7 @@
 				(path "/1b1f1ba6-e165-5b31-9040-e2b9c0723ba5"
 					(reference "LED2")
 					(unit 1)))))
-	(label "P1.2"
+	(label "LED2_K"
 		(at 153.67 165.1 180)
 		(effects
 			(font
@@ -6016,6 +6127,66 @@
 				(size 1.27 1.27))
 			(justify left bottom))
 		(uuid "de4e0d32-1781-545b-ae05-fb2726ceba4a"))
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 157.48 180.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "059b6553-fabd-53cb-99bd-777652fe7436")
+		(property "Reference" "JP1"
+			(at 157.48 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "LED"
+			(at 157.48 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 157.48 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Datasheet" ""
+			(at 157.48 180.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "LCSC" "C2337"
+			(at 157.48 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(pin "1"
+			(uuid "07b46cb1-d7ca-5a62-8811-b1ae77daae6e"))
+		(pin "2"
+			(uuid "006feafb-0a4d-573d-bb0e-a1d4c1023119"))
+		(instances
+			(project "ms51_kart"
+				(path "/1b1f1ba6-e165-5b31-9040-e2b9c0723ba5"
+					(reference "JP1")
+					(unit 1)))))
+	(label "LED2_K"
+		(at 152.4 180.34 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "96ce3177-7ccd-562a-8123-35ec5b6c0e58"))
+	(label "P1.2"
+		(at 152.4 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "85c7d551-d7c5-50a8-bca1-fb9e7844055a"))
 	(symbol
 		(lib_id "Switch:SW_Push")
 		(at 177.8 149.86 0)
@@ -6063,7 +6234,7 @@
 				(path "/1b1f1ba6-e165-5b31-9040-e2b9c0723ba5"
 					(reference "SW2")
 					(unit 1)))))
-	(label "P3.0"
+	(label "SW2_A"
 		(at 172.72 149.86 180)
 		(effects
 			(font
@@ -6077,6 +6248,66 @@
 				(size 1.27 1.27))
 			(justify left bottom))
 		(uuid "ddc9ce91-eb25-5400-b03e-e34459fb87d6"))
+	(symbol
+		(lib_id "Device:R")
+		(at 177.8 165.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "96abf9d6-2401-5968-b467-a0dbe13998f3")
+		(property "Reference" "R13"
+			(at 179.832 165.1 90)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Value" "1k"
+			(at 177.8 165.1 90)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 176.022 165.1 90)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "Datasheet" ""
+			(at 177.8 165.1 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "LCSC" "C21190"
+			(at 177.8 172.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(pin "1"
+			(uuid "bb08d34c-8270-5bc1-af6a-56cbf65d306f"))
+		(pin "2"
+			(uuid "dfd7aa9b-01a5-56ce-b007-6ab289e06df0"))
+		(instances
+			(project "ms51_kart"
+				(path "/1b1f1ba6-e165-5b31-9040-e2b9c0723ba5"
+					(reference "R13")
+					(unit 1)))))
+	(label "SW2_A"
+		(at 177.8 161.29 90)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify left bottom))
+		(uuid "e00cc5b5-47b1-51a1-bf52-f02320e88284"))
+	(label "P3.0"
+		(at 177.8 168.91 270)
+		(effects
+			(font
+				(size 1.27 1.27))
+			(justify right bottom))
+		(uuid "99f433ae-ac09-5c5b-91b4-01d185c014ab"))
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x10")
 		(at 208.28 187.96 0)
@@ -6772,7 +7003,7 @@
 				(size 2 2))
 			(justify left bottom))
 		(uuid "aa1e8717-4caf-5392-ac40-5389df2c4cc6"))
-	(text "5. MS51PC0AE, 24 MHz kristal (Y2), kullanıcı LED (P1.2/PWM) ve buton (P3.0/INT0), header'lar"
+	(text "5. MS51PC0AE, 24 MHz kristal (Y2), kullanıcı LED (P1.2, JP1 ile ayrılır) ve buton (P3.0, R13 seri), header'lar"
 		(exclude_from_sim no)
 		(at 25.4 116.84 0)
 		(effects

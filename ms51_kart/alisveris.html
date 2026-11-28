@@ -114,7 +114,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">MS51 geliştirme kartı · Rev C</div>
+    <div class="eyebrow">MS51 geliştirme kartı · Rev D</div>
     <h1>Alınacaklar ve gelenler</h1>
     <p class="lead">Kart, programlayıcı ve kutu için gereken her şey. Sipariş verdiğinde "Sipariş", elinize ulaştığında "Geldi" seçin. Durum kaydedilir, sayfayı her açışınızda kaldığınız yerden görürsünüz.</p>
   </header>
@@ -208,16 +208,18 @@ const KALEMLER = [
     src: [lcx('C25803'), tr('direnc.net araması', 'https://www.direnc.net/arama?q=100k+0603', '')] },
   { id: 'r100', g: 'parca', refs: ['R11', 'R12'], ad: '100 Ω direnç', adet: '2', smd: true, aciklama: '0603. ICE_DAT / ICE_CLK seri direnç (Rev C).',
     src: [lcx('C22775'), tr('direnc.net araması', 'https://www.direnc.net/arama?q=100+ohm+0603', '')] },
-  { id: 'r1k', g: 'parca', refs: ['R3', 'R4', 'R5', 'R7', 'R8'], ad: '1 kΩ direnç', adet: '5', smd: true, aciklama: '0603. LED akımı, UART seri, reset seri. LCSC\'de 17 Kasım\'da stok yoktu; herhangi bir 0603 1k olur.',
+  { id: 'r1k', g: 'parca', refs: ['R3', 'R4', 'R5', 'R7', 'R8', 'R13'], ad: '1 kΩ direnç', adet: '6', smd: true, aciklama: '0603. LED akımı, UART seri, reset seri, USER butonu seri (R13, Rev D). LCSC\'de 17 Kasım\'da stok yoktu; herhangi bir 0603 1k olur.',
     src: [lc('C21190', 0.0017, 100), tr('Özdisan', 'https://www.ozdisan.com/en/p/smt-smd-and-chip-resistors-194/royalohm-0603saf1001t5e-341789', '100\'lük paket')] },
   { id: 'led1', g: 'parca', refs: ['LED1'], ad: 'Yeşil LED (PWR)', adet: '1', smd: true, aciklama: '0603. LCSC\'de stok yoktu; herhangi bir 0603 yeşil LED olur.',
     src: [lc('C72043', 0.024, 50), tr('direnc.net', 'https://www.direnc.net/603-kilif-smd-yesil-led-500mcd-honglitronic', '1.38 TL'), tr('Özdisan', 'https://www.ozdisan.com/en/p/led-signal-color-361/honglitronic-hl-pst-1608u51gc-471660', 'MOQ 20')] },
-  { id: 'led2', g: 'parca', refs: ['LED2'], ad: 'Kırmızı LED (L)', adet: '1', smd: true, aciklama: '0603. P1.2 kullanıcı LED\'i.',
+  { id: 'led2', g: 'parca', refs: ['LED2'], ad: 'Kırmızı LED (L)', adet: '1', smd: true, aciklama: '0603. P1.2 kullanıcı LED\'i; JP1 jumper\'ı ile ayrılır (Rev D).',
     src: [lc('C2286', 0.0077, 100), tr('direnc.net', 'https://www.direnc.net/603-kilif-smd-kirmizi-led-90mcd-honglitronic', '1.38 TL'), tr('Özdisan', 'https://www.ozdisan.com/en/p/led-signal-color-361/liteon-ltst-c190krkt-456428', 'MOQ 20')] },
   { id: 'sw', g: 'parca', refs: ['SW1', 'SW2'], ad: 'SMD tact buton 5.1 × 5.1 mm', adet: '2', smd: true, aciklama: 'RESET ve USER. Yerli muadillerin pad aralığını datasheet\'ten kontrol edin.',
     src: [lc('C318884', 0.0216, 20), tr('motorobit', 'https://www.motorobit.com/4-pinli-5x5x15mm-smd-tact-buton', '2.06 TL + KDV'), tr('Özdisan', 'https://www.ozdisan.com/en/p/tactile-switches-485/kls-electronic-l-kls7-tk-052v-1-5-160-595732', '6.24 TL')] },
-  { id: 'hdr', g: 'parca', refs: ['J2', 'J3', 'J4', 'J5', 'J6'], ad: 'Erkek pin header 1 × 40, 2.54 mm', adet: '2', aciklama: 'Kesilerek 3 × 10, 1 × 8 ve 1 × 5 pin. Elle lehimlenir (dizgiye dahil değil).',
+  { id: 'hdr', g: 'parca', refs: ['J2', 'J3', 'J4', 'J5', 'J6', 'JP1'], ad: 'Erkek pin header 1 × 40, 2.54 mm', adet: '2', aciklama: 'Kesilerek 3 × 10, 1 × 8, 1 × 5 ve 1 × 2 (LED jumper\'ı JP1) pin. Elle lehimlenir (dizgiye dahil değil).',
     src: [lc('C2337', 0.1632, 5), tr('motorobit', 'https://www.motorobit.com/1x40-erkek-header-40-pin-254mm-180-derece', '3.09 TL + KDV'), tr('Özdisan', 'https://www.ozdisan.com/en/p/pin-headers-293/connfly-ds1021-1x40sf11-b-346538', '6.54 TL')] },
+  { id: 'jmp', g: 'parca', refs: ['JP1'], ad: 'Jumper kapağı, 2.54 mm', adet: '1', aciklama: 'JP1 için (Rev D). Takılıyken L LED\'i çalışır, çıkarılınca P1.2 serbest kalır. Herhangi bir 2.54 mm jumper olur; fiyatı yazılmadı.',
+    src: [tr('direnc.net araması', 'https://www.direnc.net/arama?q=jumper+2.54', '')] },
 
   { id: 'nulink', g: 'prog', refs: [], ad: 'Nu-Link programlayıcı', adet: '1', aciklama: 'Bootloader\'ı ICP header\'ından (J6) yüklemek için. Windows\'ta NuMicro ICP Programming Tool ile kullanılır.',
     src: [tr('Özdisan', 'https://www.ozdisan.com/p/islemci-programlayicilari-610/nuvoton-nu-link-531781', '1 545 TL + KDV'), tr('motorobit (uyumlu)', 'https://www.motorobit.com/nu-link-plus-icp-programlayici-nuvoton-uyumlu', '1 669 TL KDV dahil')] },

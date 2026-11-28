@@ -1,13 +1,13 @@
-# JLCPCB sipariş dosyaları: MS51 kartı (Rev C)
+# JLCPCB sipariş dosyaları: MS51 kartı (Rev D)
 
 Bu klasördeki dosyalar `../kicad/uretim.py` ile KiCad PCB dosyasından üretilir. Elle düzenlemeyin.
 
 | Dosya | Ne için |
 |---|---|
 | `ms51_kart-gerber.zip` | PCB siparişi: Gerber ve delik dosyaları |
-| `jlcpcb-bom.csv` | Dizgi (SMT montaj) için BOM: 19 satır, 33 SMD parça, LCSC kodlarıyla |
+| `jlcpcb-bom.csv` | Dizgi (SMT montaj) için BOM: 19 satır, 34 SMD parça, LCSC kodlarıyla |
 | `jlcpcb-cpl.csv` | Dizgi için parça konumları ve açıları |
-| `delikli-parcalar.csv` | Elle lehimlenecek parçalar: yalnızca pin header'lar |
+| `delikli-parcalar.csv` | Elle lehimlenecek parçalar: pin header'lar ve JP1'in jumper kapağı |
 | `takilmaz.csv` | Varsayılan montajda boş kalanlar: Y1, C8, C9. Yalnızca U2 yerine CH340G takılırsa elle lehimlenir |
 | `gerber/` | Zip'in açılmış hâli |
 
@@ -38,6 +38,7 @@ MCU, 0.8 mm adımlı LQFP-32 kılıfında. Havyayla lehimlenebilir ama ilk kez y
 - 3 adet 1x10: J2 (P0), J3 (P1), J4 (P3)
 - 1 adet 1x8: J5 (P2)
 - 1 adet 1x5: J6 (ICP)
+- 1 adet 1x2: JP1 (LED jumper'ı, Rev D). Üstüne bir 2.54 mm jumper kapağı takılır; takılı değilse L LED'i yanmaz.
 
 **CH340G seçeneği:** U2'ye CH340C yerine CH340G takılacaksa dizgide U2'yi BOM'dan çıkarın (ya da boş bırakın) ve şunları elle lehimleyin (`takilmaz.csv`):
 - CH340G (U2, SOP-16)

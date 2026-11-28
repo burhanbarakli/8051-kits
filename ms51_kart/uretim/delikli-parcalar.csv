@@ -1,2 +1,3 @@
 Comment,Designator,LCSC Part #,Adet,Aciklama
-Pin header 1x40,"J2,J3,J4,J5,J6",C2337,2,"Kesilerek: 3x 1x10 (P0, P1, P3) + 1x8 (P2) + 1x5 (ICP)"
+Pin header 1x40,"J2,J3,J4,J5,J6,JP1",C2337,2,"Kesilerek: 3x 1x10 (P0, P1, P3) + 1x8 (P2) + 1x5 (ICP) + 1x2 (LED jumper'i)"
+Jumper kapagi 2.54mm,(JP1),,1,JP1 icin kisa devre kapagi (herhangi bir 2.54 mm jumper). Takili: LED bagli; cikarilinca P1.2 serbest

@@ -12,12 +12,13 @@ B5819W,D1,SOD-123,C8598,1,B5819W SL,"Schottky: otomatik reset darbesinde RST'yi 
 10k,R6,0603,C25804,1,0603WAF1002T5E,RST pull-up
 100k,"R9,R10",0603,C25803,2,0603WAF1003T5E,"ICE_DAT / ICE_CLK pull-up"
 100,"R11,R12",0603,C22775,2,0603WAF1000T5E,"ICE_DAT / ICE_CLK seri direnc (ICP header tarafi)"
-1k,"R3,R4,R5,R7,R8",0603,C21190,5,0603WAF1001T5E,"LED akim (R3,R8), UART seri (R4,R5), otomatik reset seri (R7)"
+1k,"R3,R4,R5,R7,R8,R13",0603,C21190,6,0603WAF1001T5E,"LED akim (R3,R8), UART seri (R4,R5), otomatik reset seri (R7), USER butonu seri (R13)"
 LED yesil,LED1,0603,C72043,1,19-217/GHC-YR1S2/3T,PWR (+5V)
-LED kirmizi,LED2,0603,C2286,1,KT-0603R,"L: kullanici LED'i, P1.2 / PWM0_CH0 (aktif dusuk)"
-Buton,"SW1,SW2",SMD 5.1x5.1mm,C318884,2,TS-1187A-B-A-B,"SW1=RESET, SW2=USER (P3.0/INT0)"
-Pin header 1x40,"J2,J3,J4,J5,J6",2.54mm THT,C2337,2,2.54-1*40P,"Kesilerek: 3x 1x10 (P0, P1, P3) + 1x8 (P2) + 1x5 (ICP)"
+LED kirmizi,LED2,0603,C2286,1,KT-0603R,"L: kullanici LED'i, P1.2 / PWM0_CH0 (aktif dusuk); JP1 jumper'i ile P1.2'den ayrilir"
+Buton,"SW1,SW2",SMD 5.1x5.1mm,C318884,2,TS-1187A-B-A-B,"SW1=RESET, SW2=USER (P3.0/INT0, R13 uzerinden)"
+Pin header 1x40,"J2,J3,J4,J5,J6,JP1",2.54mm THT,C2337,2,2.54-1*40P,"Kesilerek: 3x 1x10 (P0, P1, P3) + 1x8 (P2) + 1x5 (ICP) + 1x2 (LED jumper'i)"
 12MHz,Y1,HC-49S THT,C16369,1,X49SD12MSD2SC,"TAKILMAZ: yalnizca U2 yerine CH340G takilirsa (12 MHz kristal, 20pF yuk)"
 22pF,"C8,C9",0603,C1653,2,CL10C220JB8NNNC,"TAKILMAZ: yalnizca CH340G ile, kristal yuk kondansatorleri"
 24MHz,Y2,SMD3225-4P,C70590,1,X322524MOB4SI,"MCU kristali: XIN (P0.0) / XOUT (P0.1), 12pF yuk, +-10ppm"
 18pF,"C10,C11",0603,C1647,2,CL10C180JB8NNNC,"MCU kristali yuk kondansatorleri: 2 x (12 - ~3 pF kacak)"
+Jumper kapagi 2.54mm,(JP1),2.54mm,,1,,"JP1 icin kisa devre kapagi (herhangi bir 2.54 mm jumper). Takili: LED bagli; cikarilinca P1.2 serbest"
