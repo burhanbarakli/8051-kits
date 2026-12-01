@@ -114,7 +114,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">MS51 geliştirme kartı · Rev D</div>
+    <div class="eyebrow">MS51 geliştirme kartı · Rev E</div>
     <h1>Alınacaklar ve gelenler</h1>
     <p class="lead">Kart, programlayıcı ve kutu için gereken her şey. Sipariş verdiğinde "Sipariş", elinize ulaştığında "Geldi" seçin. Durum kaydedilir, sayfayı her açışınızda kaldığınız yerden görürsünüz.</p>
   </header>
@@ -190,8 +190,8 @@ const KALEMLER = [
     src: [lc('C70075', 0.0414, 20), tr('direnc.net', 'https://www.direnc.net/500ma-24v-smt-ptc-sigorta-1206', '7.17 TL'), tr('Özdisan', 'https://www.ozdisan.com/en/p/ptc-resettable-fuses-845/fuzetec-fsmd050-24-1206r-537038', '5.36 TL')] },
   { id: 'd1', g: 'parca', refs: ['D1'], ad: 'B5819W Schottky diyot', adet: '1', smd: true, aciklama: 'SOD-123. Otomatik reset darbesinde RST\'yi kırpar.',
     src: [lc('C8598', 0.0258, 20), tr('motorobit', 'https://www.motorobit.com/b5819w-1a-40v-smd-schottky-diyot', '1.03 TL + KDV'), tr('direnc.net', 'https://www.direnc.net/b5819w-1a-40v-silicon-signal-diode', '2.42 TL')] },
-  { id: 'y2', g: 'parca', refs: ['Y2'], ad: '24 MHz kristal, SMD 3225', adet: '1', smd: true, aciklama: 'MCU kristali (Rev C), 12 pF yüklü, 4 pad. Başka bir 24 MHz 3225 kristal de olur; yük kapasitesi farklıysa 18 pF kondansatörler 2 × (CL − 3 pF) olarak değişir.',
-    src: [lcx('C70590'), tr('direnc.net araması', 'https://www.direnc.net/arama?q=24+mhz+smd+kristal', ''), tr('Özdisan araması', 'https://www.ozdisan.com/c?search=24MHz%203225', '')] },
+  { id: 'y2', g: 'parca', refs: ['Y2'], ad: '24 MHz kristal, SMD 3225 (Abracon ABM8AIG-24.000MHZ-12-2Z-T3)', adet: '1', smd: true, aciklama: 'MCU kristali, 12 pF yüklü, ±20 ppm, 4 pad (1-3 kristal, 2-4 GND). Rev E\'de DigiKey\'de stoklu bu parçaya geçildi. Başka bir 24 MHz 3225 kristal de olur; yük kapasitesi farklıysa 18 pF kondansatörler 2 × (CL − 3 pF) olarak değişir.',
+    src: [{ shop: 'DigiKey', url: 'https://www.digikey.com/en/products/detail/abracon-llc/ABM8AIG-24-000MHZ-12-2Z-T3/5817592', price: '535-13392-1-ND · 1.93 CAD · stok 10 303 (1 Aralık)', abroad: true }, lcx('C5565082'), tr('Özdisan araması', 'https://www.ozdisan.com/c?search=24MHz%203225', '')] },
   { id: 'c18p', g: 'parca', refs: ['C10', 'C11'], ad: '18 pF kondansatör', adet: '2', smd: true, aciklama: '0603, C0G. MCU kristalinin yük kondansatörleri (Rev C).',
     src: [lcx('C1647'), tr('direnc.net araması', 'https://www.direnc.net/arama?q=18pf+0603', '')] },
   { id: 'c1u', g: 'parca', refs: ['C7'], ad: '1 µF kondansatör', adet: '1', smd: true, aciklama: '0603. DTR otomatik reset kuplajı; Rev C\'de 100 nF\'tan 1 µF\'a çıktı.',

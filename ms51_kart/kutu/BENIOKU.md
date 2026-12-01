@@ -13,9 +13,9 @@ STC12 kutusunun (`../../donanim/kutu`) uyarlamasıdır. Yapısı, montajı ve to
 | Ne | Nasıl |
 |---|---|
 | Port header'ları: P0, P1, P2, P3 | Kapakta her header'ın üstünde bir yarık var. Dupont kablo uçları yarıktan geçip pinlere takılıyor. Port adları ve 1. pin noktası oyma olarak yazılı. |
-| ICP header'ı (J6) | Bu da yarık; Rev C'de MCU'nun altında, kapağın ortasında. Nu-Link kablosu kutu açılmadan takılabiliyor. Pin sırası kapakta yazılı: 5V DAT CLK RST GND. |
-| LED jumper'ı (JP1) | Rev D'de eklendi: L LED'inin sağ altında küçük bir yarık, üstünde "LED" yazıyor. Jumper kapağı yarıktan cımbızla takılıp çıkarılır; çıkarılınca P1.2 LED'den ayrılır. |
-| RESET, USER butonları | Kapaktaki deliklerden çıkan basma pimleriyle (kırmızı) basılıyor. Her pimin altında kılavuz tüpü var, yakası pimin dışarı düşmesini engelliyor. |
+| ICP header'ı (J6) | Bu da yarık; Rev E'de dikey, CH340 ile MCU arasında. Nu-Link kablosu kutu açılmadan takılabiliyor. Pin adları yarığın sağında, her pinin hizasında yazılı (1. pin, 5V, altta). |
+| LED jumper'ı (JP1) | Rev D'de eklendi: L LED'inin sağında küçük bir yarık, üstünde "LED" yazıyor. Jumper kapağı yarıktan cımbızla takılıp çıkarılır; çıkarılınca P1.2 LED'den ayrılır. |
+| RESET, USER butonları | Kapaktaki deliklerden çıkan basma pimleriyle (kırmızı) basılıyor. Her pimin altında kılavuz tüpü var, yakası (7 mm) pimin dışarı düşmesini engelliyor. Rev E'de RESET butonu J5'in hemen yanında; yaka 8 mm'den 7 mm'ye indi ki J5'in 1. pinine takılan Dupont ucuna yer kalsın. |
 | PWR, L LED'leri | Kapakta delik var, içine şeffaf ışık boruları takılıyor. |
 | USB-C | Sol yan duvarda 13 x 7.4 mm açıklık var. Kablo ucunun kalıbı içeri girebiliyor. |
 

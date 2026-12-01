@@ -15,7 +15,8 @@ kart.step verilirse (kicad-cli pcb export step ile) kutu parçalarının kartla
 
 Koordinatlar: kartın sol alt köşesi (0, 0), PCB'nin alt yüzü z = 0, y yukarı.
 Kart üzerindeki konumlar KiCad'deki gibi (y aşağı) verilir ve K() ile çevrilir.
-Konumlar ../kicad/ms51_kart.kicad_pcb'den alındı (pcb_uret.py YERLESIM tablosu).
+Konumlar ../kicad/ms51_kart.kicad_pcb'den alındı (Rev E: meslektaşın v02 yerleşimi; KiCad
+koordinatından kart köşesi (40, 30) çıkarılmış hâli).
 """
 import sys
 from pathlib import Path
@@ -63,16 +64,16 @@ def K(x, y):
 
 
 # Kartın üst yüzünden erişilen parçalar (KiCad koordinatı)
-BUTONLAR = {'RESET': (12.0, 42.0), 'USER': (72.0, 39.0)}
-LEDLER = {'PWR': (10.0, 3.5), 'L': (59.0, 33.0)}
-# (1. pin x, y, pin sayısı, yön): yön 'x+' pinler sağa, 'x-' sola, 'y+' aşağı (KiCad'de)
+BUTONLAR = {'RESET': (21.0, 41.5), 'USER': (47.0, 39.8)}
+LEDLER = {'PWR': (36.6, 6.3), 'L': (72.3, 39.4)}
+# (1. pin x, y, pin sayısı, yön): yön 'x+' pinler sağa, 'x-' sola, 'y+' aşağı, 'y-' yukarı (KiCad'de)
 HEADERLAR = {
-    'J6 ICP': (38.5, 37.8, 5, 'x+'), 'J2 P0': (68.0, 3.5, 10, 'x-'),   # Rev C: J6 MCU'nun altında
+    'J6 ICP': (37.8, 29.8, 5, 'y-'), 'J2 P0': (68.0, 3.5, 10, 'x-'),   # Rev E: J6 dikey, U2 ile MCU arasında
     'J3 P1': (80.5, 11.0, 10, 'y+'),
     'J5 P2': (24.0, 46.5, 8, 'x+'), 'J4 P3': (47.5, 46.5, 10, 'x+'),
-    'JP1 LED': (61.5, 39.5, 2, 'x+'),   # Rev D: LED jumper'ı, kapak yarıktan cımbızla çıkarılır
+    'JP1 LED': (75.9, 39.4, 2, 'x+'),   # Rev D: LED jumper'ı, kapak yarıktan cımbızla çıkarılır
 }
-USB_Y, USB_Z = PCB_H - 25.0, PCB_T + 1.63   # USB-C ağız merkezi (kılıf 3.26 mm)
+USB_Y, USB_Z = PCB_H - 26.1, PCB_T + 1.63   # USB-C ağız merkezi (kılıf 3.26 mm)
 USB_W, USB_H, USB_R = 13.0, 7.4, 2.5        # kablo ucunun kalıbı içeri girebilsin
 
 
@@ -105,7 +106,7 @@ def usb_acikligi():
 def header_uclari(x, y, n, yon):
     """Header'ın ilk ve son pininin KiCad koordinatı."""
     d = (n - 1) * P
-    return {'x+': (x, y, x + d, y), 'x-': (x, y, x - d, y), 'y+': (x, y, x, y + d)}[yon]
+    return {'x+': (x, y, x + d, y), 'x-': (x, y, x - d, y), 'y+': (x, y, x, y + d), 'y-': (x, y, x, y - d)}[yon]
 
 
 def alt_tabla():
@@ -121,7 +122,7 @@ def alt_tabla():
     for cx, cy in ((10, 10), (PCB_W - 10, 10), (10, PCB_H - 10), (PCB_W - 10, PCB_H - 10)):
         t = t.cut(silindir(cx, cy, Z0 - 0.1, Z0 + 0.6, 10.5))
     yazi = None
-    for metin, dy, boy in (('MS51 Gelistirme Karti', 3.0, 4.0), ('MS51PC0AE  Rev D', -3.0, 3.0)):
+    for metin, dy, boy in (('MS51 Gelistirme Karti', 3.0, 4.0), ('MS51PC0AE  Rev E', -3.0, 3.0)):
         w = (cq.Workplane('XY').workplane(offset=Z0).center(PCB_W / 2, PCB_H / 2 + dy)
              .transformed(rotate=(180, 0, 0))
              .text(metin, boy, -0.6, combine=False, halign='center', valign='center'))
@@ -160,18 +161,21 @@ def ust_kapak():
 
 YAZILAR = [  # (metin, KiCad x, y, boy, hizalama, açı)
     ('P0.7 - P0.2', (45.14 + 62.92) / 2, 7.3, 2.6, 'center', 0), ('XT', (65.46 + 68.0) / 2, 7.3, 2.0, 'center', 0),
-    ('ICP (Nu-Link)', 38.5 + 2 * P, 31.3, 2.0, 'center', 0),
-    ('5V DAT CLK RST GND', 38.5 + 2 * P, 33.5, 1.6, 'center', 0),
+    ('ICP (Nu-Link)', 37.8, 16.3, 2.0, 'center', 0),
+    # J6 dikey: pin adları yarığın sağında, her pinin hizasında (1. pin altta)
+    ('5V', 40.6, 29.8, 1.6, 'left', 0), ('DAT', 40.6, 29.8 - P, 1.6, 'left', 0),
+    ('CLK', 40.6, 29.8 - 2 * P, 1.6, 'left', 0), ('RST', 40.6, 29.8 - 3 * P, 1.6, 'left', 0),
+    ('GND', 40.6, 29.8 - 4 * P, 1.6, 'left', 0),
     ('P1.0 - P1.7', 76.6, 11.0 + 4.5 * P, 2.6, 'center', 90),
-    ('RST P2.1 - P2.5', (24.0 + 41.78) / 2, 42.7, 2.4, 'center', 0),
+    ('RST P2.1 - P2.5', 33.5, 42.9, 2.0, 'center', 0),
     ('P3.0 - P3.7', (47.5 + 70.36) / 2, 42.7, 2.6, 'center', 0),
-    ('RESET', 12.0, 37.6, 2.6, 'center', 0), ('USER', 72.0, 34.6, 2.6, 'center', 0),
-    ('PWR', 10.0, 7.0, 2.2, 'center', 0), ('L', 61.0, 33.0, 2.6, 'left', 0),
-    ('LED', 61.5 + P / 2, 36.4, 1.8, 'center', 0),
-    ('USB', 4.0, 25.0, 2.4, 'center', -90),
-    ('MS51PC0AE', 46.0, 21.0, 3.6, 'center', 0), ('8051 / 32K flash', 46.0, 26.0, 2.4, 'center', 0),
+    ('RESET', 21.0, 37.0, 2.6, 'center', 0), ('USER', 47.0, 35.3, 2.6, 'center', 0),
+    ('PWR', 36.6, 9.8, 2.2, 'center', 0), ('L', 72.3, 36.0, 2.6, 'center', 0),
+    ('LED', 75.9 + P / 2, 36.3, 1.8, 'center', 0),
+    ('USB', 4.0, 26.1, 2.4, 'center', -90),
+    ('MS51PC0AE', 60.0, 20.0, 3.6, 'center', 0), ('8051 / 32K flash', 60.0, 25.0, 2.4, 'center', 0),
 ]
-PIN1 = [(38.5 - 2.6, 37.8), (68.0 + 2.6, 3.5), (80.5, 11.0 - 2.6), (24.0 - 2.6, 46.5), (47.5 - 2.6, 46.5)]
+PIN1 = [(37.8, 29.8 + 2.6), (68.0 + 2.6, 3.5), (80.5, 11.0 - 2.6), (24.0 - 2.6, 46.5), (47.5 - 2.6, 46.5)]
 
 
 def kapak_yazilari():
@@ -191,7 +195,7 @@ def pim():
     """Buton pimi; ucu butona, koni ve yaka altta, tablaya koni ucu gelecek şekilde basılır."""
     koni = cq.Solid.makeCone(1.5, 4.0, 2.5)
     p = cq.Workplane().add(koni)
-    p = p.union(silindir(0, 0, 2.5, 3.5, 8.0))
+    p = p.union(silindir(0, 0, 2.5, 3.5, 7.0))   # Rev E: 7 mm, RESET yanındaki J5 ucuna yer kalsın
     boy = (Z1 + 1.0) - (PCB_T + SW_H)
     p = p.union(silindir(0, 0, 3.5, boy, PIM_D).faces('>Z').edges().fillet(0.8))
     return p

@@ -1,4 +1,4 @@
-# MS51 geliştirme kartı (Rev D)
+# MS51 geliştirme kartı (Rev E)
 
 Nuvoton **MS51PC0AE** ile 8051 geliştirme kartı.
 - **MCU:** 1T 8051, 32K flash, 2K XRAM, 12 bit ADC, 6 kanal PWM. Kartta 24 MHz kristal var (Rev C).
@@ -20,7 +20,7 @@ STC12 kartından (`../donanim`) en önemli farkı şu: MS51 fabrikadan bootloade
 | Kristal | 11.0592 MHz | 24 MHz (Y2, P0.0/P0.1) |
 | P0 pull-up dizisi | Var (P0 açık-drain) | Yok (portlar push-pull/quasi ayarlanabilir) |
 | Parça sayısı | 44 | 40 (CH340G seçeneğiyle 43) ve 1 jumper kapağı |
-| Malzeme, kart başına (LCSC) | 4.34 $ | 2.81 $ (Rev B; Rev C ve D'nin yeni parçaları eklenmedi) |
+| Malzeme, kart başına (LCSC) | 4.34 $ | 2.81 $ (Rev B; Rev C, D ve E'nin yeni parçaları eklenmedi) |
 | Türkiye'de MCU | Yok | **Özdisan**: MS51PC0AE-TR, 40.05 TL + KDV, 16 bin adet stok |
 
 ## Devre
@@ -29,9 +29,9 @@ STC12 kartından (`../donanim`) en önemli farkı şu: MS51 fabrikadan bootloade
 |---|---|---|
 | USB ve güç | J1, F1, U3, R1, R2, C1, C2, LED1 | STC kartıyla aynı. MCU doğrudan +5V ile çalışır (MS51: 2.4–5.5 V) |
 | USB-UART | U2 (CH340C ya da CH340G), C3, C4; CH340G ise Y1, C8, C9 | CH340 TXD → **R4 (1k)** → P0.7/RXD. P0.6/TXD → **R5 (1k)** → CH340 RXD. P0.6/P0.7 header'a da çıktığı için seri dirençler var |
-| Kristal | Y2, C10, C11 | 24 MHz (12 pF yüklü, ±10 ppm) XIN = P0.0 (pin 23), XOUT = P0.1 (pin 24). Yük kondansatörleri 18 pF: 2 × (12 − ~3 pF kaçak kapasite). Bu iki pin header'a çıkmaz |
+| Kristal | Y2, C10, C11 | 24 MHz, Abracon ABM8AIG-24.000MHZ-12-2Z-T3 (12 pF yüklü, ±20 ppm, −40…125 °C; DigiKey ve LCSC'de var). XIN = P0.0 (pin 23), XOUT = P0.1 (pin 24). Yük kondansatörleri 18 pF: 2 × (12 − ~3 pF kaçak kapasite). Bu iki pin header'a çıkmaz |
 | Reset | R6, C12, C7, R7, D1, SW1 | RST 10k ile +5V'a çekili, 100 nF (C12) ile GND'ye. DTR → 1 µF (C7) → 1k → RST: port açılınca kısa bir reset darbesi gider (Arduino'daki gibi); RST ≈ 0,45 V'a iner ve ≈ 11 ms'de geri kalkar. D1, darbe bitince RST'nin +5V'u aşmasını engeller. SW1 = RESET |
-| ICP | J6, R9–R12 | Nu-Link bağlantısı, MCU'nun hemen altında. Sıra: **1 = +5V, 2 = DAT (P1.6), 3 = CLK (P0.2), 4 = RST, 5 = GND**. DAT ve CLK'ta MCU tarafında 100k pull-up (R9, R10), header tarafında 100 Ω seri direnç (R11, R12) |
+| ICP | J6, R9–R12 | Nu-Link bağlantısı, U2 ile MCU arasında, dikey (1. pin altta; serigrafide "1:5V 2:DAT 3:CLK 4:RST 5:GND"). Sıra: **1 = +5V, 2 = DAT (P1.6), 3 = CLK (P0.2), 4 = RST, 5 = GND**. DAT ve CLK'ta MCU tarafında 100k pull-up (R9, R10), header tarafında 100 Ω seri direnç (R11, R12) |
 | Kullanıcı | LED2, R8, JP1; SW2, R13 | LED2 aktif düşük: +5V → R8 → LED2 → **JP1** → P1.2 (PWM0_CH0; parlaklık ayarı denenebilir). JP1'in kapağı çıkarılınca LED devreden ayrılır. SW2: P3.0/INT0 → **R13 (1k)** → buton → GND |
 
 ### CH340C ya da CH340G (Rev B)
@@ -72,7 +72,25 @@ Kullanıcı LED'i ve butonunun pinleri (P1.2, P3.0) başka işlerde de güvenle 
 | SW2 ile P3.0 arasına 1k seri direnç (R13) | P3.0 push-pull çıkış yapılıp HIGH verilirken butona basılırsa pin doğrudan GND'ye kısa devre oluyordu. Şimdi akım ≈ 5 mA ile sınırlı. Giriş olarak basınca pin yine ≈ 0 V görür |
 | LED2 ile P1.2 arasına 2 pinli jumper (JP1) | Kapak takılıyken LED eskisi gibi çalışır. Çıkarılınca P1.2 tamamen serbest kalır: giriş olarak kullanırken dışarıdaki devre LED'in ≈ 3 mA'ini çekmek zorunda kalmaz |
 
-JP1 LED'in sağ altında, kapakta onun için de bir yarık var. Jumper kapağı yarıktan cımbızla takılıp çıkarılabilir.
+JP1 LED'in sağında (Rev E'de kartın sağ alt köşesi), kapakta onun için de bir yarık var. Jumper kapağı yarıktan cımbızla takılıp çıkarılabilir.
+
+### Rev E değişiklikleri (meslektaşın v02 düzenlemesi)
+
+Meslektaş parça yerleşimini düzeltti ve bütün yolları elle yeniden çizdi (v02). Kristal bölgesini, dekuplaj kondansatörlerinin ve diğer parçaların MCU'ya yakınlığını düzenledi. PCB bundan sonra elle düzenlenen dosya; şema yine `kart_tanim.py`'den üretilir ve DRC şemayla karşılaştırarak denetler. v02'nin üstüne `kicad/rev_e_duzelt.py` ile şunlar eklendi:
+
+| Değişiklik | Neden |
+|---|---|
+| Y2: Abracon ABM8AIG-24.000MHZ-12-2Z-T3 | DigiKey'de stokta (535-13392-1-ND), LCSC'de de var (C5565082). KiCad'in kendi ABM8AIG footprint'i ve 3B modeli; pad dizilimi datasheet'ten doğrulandı (1-3 kristal, 2-4 GND). Pad'ler eski 3225 footprint'iyle aynı yerde, v02'nin kristal çizimi değişmedi |
+| USB-C'nin ikinci yüzü bağlandı | v02'de yalnızca A6 (D+) ve A7 (D-) bağlıydı; fiş ters takılınca USB çalışmazdı. D- köprüsü soketin altından (B7-A7), D+ (B6) alt katmandan iki via ile |
+| C7-R7 arası (RST_C) bağlandı | v02'de eksikti; otomatik reset çalışmazdı |
+| Kristalin GND adası ana GND'ye bağlandı | Y2 ve C10/C11'in GND'si XIN/XOUT yollarıyla çevrili bir adada kalmıştı, MCU'nun GND'sine hiç ulaşmıyordu. Alt katmandan kısa bir GND yolu ile ana döküme bağlandı |
+| 217 GND dikiş viası | Ön ve arka GND dökümü birbirine bağlı değildi. 3 mm ızgara, ızgaraya denk gelmeyen adalara ayrıca birer via |
+| Yollar kalınlaştırıldı | Meslektaşın önerisi: yüksek frekans yok, yol empedansı önemsiz. Sığan yerlerde +5V/VBUS 0.8 mm, sinyaller 0.5 mm; sığmayanlar 0.4/0.3 mm ya da v02'deki 0.25 mm'de kaldı. KiCad'de yeni çizilen yolların varsayılanı da 0.4 mm (güç 0.8 mm) |
+| Serigrafi | Serbest yazılar (RESET, USER, PWR, CH340G, L, LED, ICP) yeni parça yerlerine taşındı; ICP pin sırası "1:5V 2:DAT 3:CLK 4:RST 5:GND" olarak yazıldı. Çakışan referans etiketleri parçalarının yanına alındı |
+
+**Kristal seçimi:** MS51'de PLL yok. Sistem saati doğrudan seçilen osilatörden gelir (en çok 24 MHz), CKDIV yalnızca böler. Bu yüzden 24 MHz kristal, işlemcinin en yüksek hızını tam olarak verir; 115200 baud = 24 MHz / (16 × 13), %0,16 hata. 11.0592 veya 22.1184 MHz UART için sıfır hata verir ama en yüksek hızı düşürür.
+
+**Footprint'ler parça koduyla karşılaştırıldı:** Her parçanın LCSC kodundan EasyEDA'nın üretici footprint'i indirildi (easyeda2kicad) ve kullandığımız KiCad footprint'iyle pad pad karşılaştırıldı. MCU (LQFP-32), USBLC6 (SOT-23-6), USB-C, kristal, sigorta, diyot, LED'ler, 0603/0805 pasifler ve HC-49'da pad konumları 0.08 mm içinde aynı. TS-1187A butonun dört pad'i aynı yerde (KiCad karşılıklı pad'leri tek numarada birleştiriyor). CH340C'nin SOIC-16 pad'leri LCSC'de 0.4 mm daha dışarıda (daha uzun pad; KiCad'inki IPC-7351 standart ölçüsü), ikisi de lehimlenebilir. LED'lerin EasyEDA'daki pad numaraları tutarsız (iki LED'de ters); kutup yönü KiCad'deki gibi 1 = katot, JLCPCB'nin dizgi önizlemesinde kontrol edilmeli.
 
 ### Header'lar
 
@@ -118,9 +136,9 @@ Bundan sonra kart USB-C ile takılıp web yükleyicide "Nuvoton MS51" seçilerek
 
 | Dosya | Ne |
 |---|---|
-| `kicad/ms51_kart.kicad_pro` | KiCad projesi. Rev D, **KiCad 10** ile üretildi; KiCad 9 açamaz |
+| `kicad/ms51_kart.kicad_pro` | KiCad projesi. Rev E, **KiCad 10** ile kaydedildi; KiCad 9 açamaz |
 | `kicad/ms51_kart.kicad_sch`, `.pdf` | Şema |
-| `kicad/ms51_kart.kicad_pcb` | PCB: yollar çizildi, iki katmanda GND dökümü var |
+| `kicad/ms51_kart.kicad_pcb` | PCB, elle düzenleniyor (Rev E: meslektaşın v02 yerleşimi ve yolları + `rev_e_duzelt.py`). İki katmanda GND dökümü |
 | `kicad/ms51.kicad_sym`, `sym-lib-table` | MS51PC0AE sembolü. KiCad'in kendi kütüphanesinde Nuvoton yok |
 | `kicad/pcb_3d_*.png`, `pcb_onizleme.svg` | Görüntüler |
 | `kicad/ms51_kart-easyeda.zip` | EasyEDA Pro'ya aktarmak için |
@@ -129,25 +147,23 @@ Bundan sonra kart USB-C ile takılıp web yükleyicide "Nuvoton MS51" seçilerek
 | `bootloader/` | LDROM bootloader'ı: kaynak, derlenmiş `ms51_isp.bin` ve testler; bkz. `bootloader/BENIOKU.md` |
 | `BOM.csv` | Malzeme listesi (LCSC kodlarıyla) |
 | `kicad/kart_tanim.py` | **Tek kaynak:** parçalar, pin-net eşleşmesi, MS51 pin tablosu |
-| `kicad/ms51_sembol.py`, `kicad_uret.py`, `pcb_uret.py`, `yol_uret.py`, `uretim.py`, `dogrula.py` | Üretici ve doğrulama betikleri; STC kartındakilerin uyarlaması |
+| `kicad/ms51_sembol.py`, `kicad_uret.py`, `uretim.py`, `dogrula.py` | Şema, üretim dosyası ve doğrulama betikleri; STC kartındakilerin uyarlaması |
+| `kicad/rev_e_duzelt.py`, `kicad/v02/` | Meslektaşın v02 kartı ve ona bir kez uygulanan Rev E düzeltmeleri (bağlantılar, GND dikişleri, yol kalınlığı, serigrafi). v02'nin kopyasından üç adımla bugünkü kart birebir yeniden çıkar |
+| `kicad/pcb_uret.py`, `yol_uret.py` | Rev D'ye kadar PCB'yi baştan üreten betikler (yerleşim + Freerouting). Rev E kartını sileceği için yalnızca `--rev-d` ile çalışır |
 
 ## Doğrulama (KiCad 10.0.8)
 
 - **ERC:** 0 hata, 0 uyarı.
 - **Netlist:** KiCad'in netlist'i `kart_tanim.py` ile birebir aynı: 50 net, 174 bağlantı.
 - **DRC:** 0 ihlal, 0 bağlanmamış nokta, şemayla 0 eşleşme hatası.
-- **Yollar:**
-  - Freerouting 1.9.0 ile çizildi: 493 yol parçası ve 31 via. Freerouting her çalıştırmada biraz farklı sonuç verebilir; DRC'yi her seferinde yeniden çalıştırın.
-  - Sinyal yolları 0.25 mm, +5V ve VBUS 0.4 mm. Aralık en az 0.2 mm.
-  - Yönlendirme sırasında kart kenarlarında 0.8 mm'lik via ve yol yasağı kullanıldı (Freerouting kenar payını bilmiyor).
-  - USB-C'nin iki yüzündeki D+/D- pad'lerini birleştiren köprüler (A6-B6, A7-B7) `yol_uret.py` tarafından önceden çiziliyor; Freerouting KiCad 10 kütüphanesiyle A6'yı bağlayamadı.
-  - 194 GND dikiş viası eklendi. Parçaların altına konmadı; iki katmana birden bağlanamayanlar silindi.
+- **Yollar:** v02'de meslektaş tarafından elle çizildi; Rev E'de eksik bağlantılar eklendi ve yollar sığdığı kadar kalınlaştırıldı. 369 yol parçası: 50'si 0.8 mm (güç), 224'ü 0.5 mm, kalanı 0.25–0.6 mm. Aralık en az 0.2 mm, kart kenarına en az 0.5 mm.
+- **Vialar:** 266 (v02'nin 47'si, USB D+ için 2, GND dikişi 217).
 
 **Doğrulanmayanlar:**
 - **Donanım:** Kart üretilmedi, gerçek donanımda denenmedi.
 - **Reset ile ICP etkileşimi:** Rev C'de RST'de 100 nF (C12) ve DTR kuplajı 1 µF (C7) var. Nu-Link RST'yi bu yükle sürebilmeli, ama denenmedi. Sorun çıkarsa programlarken R7 sökülebilir.
-- **Kristal:** 24 MHz kristalin bu yük kondansatörleriyle başladığı ve HXT kazanç ayarı (XTLCON.HXSG) gerçek kartta denenmedi. Kristalin datasheet'indeki pad dizilimi (1-3 kristal, 2-4 kılıf) kontrol edilmedi; YXC 3225 kristallerinin olağan dizilimi varsayıldı.
-- **Rev C parçalarının LCSC stok ve fiyatı** okunamadı (C70590, C1647, C25803, C22775, C15849); sipariş öncesi bakın. Rev D'de yeni LCSC parçası yok (R13 mevcut 1k ile aynı); jumper kapağının fiyatı yazılmadı.
+- **Kristal:** 24 MHz kristalin bu yük kondansatörleriyle başladığı ve HXT kazanç ayarı (XTLCON.HXSG) gerçek kartta denenmedi. Pad dizilimi ABM8AIG datasheet'inden doğrulandı.
+- **Stok ve fiyat:** Rev C parçalarının LCSC stok ve fiyatı okunamadı (C1647, C25803, C22775, C15849). Y2 (ABM8AIG) DigiKey'de 1 Aralık 2026'da 10 303 adet stokta, tanesi 1.93 CAD; LCSC'deki (C5565082) stok ve fiyat okunamadı. Sipariş öncesi bakın. Rev D'de yeni LCSC parçası yok (R13 mevcut 1k ile aynı); jumper kapağının fiyatı yazılmadı.
 - **Bootloader ve web yükleyici:** Yazıldı ve SDCC ile derlendi (`bootloader/`, `../yukleyici/nuvoton.js`). Protokol kodu, bilgisayarda yükleyiciye karşı uçtan uca test edildi; 11 test geçti. MS51'e özel donanım kodu (`hal_ms51.c`) gerçek çipte henüz çalıştırılmadı.
 
 ## Maliyet ve tedarik
@@ -160,7 +176,7 @@ Bundan sonra kart USB-C ile takılıp web yükleyicide "Nuvoton MS51" seçilerek
 
 ## Yeniden üretme
 
-macOS'ta kurulu KiCad 10 ile, Docker olmadan:
+macOS'ta kurulu KiCad 10 ile, Docker olmadan. Şema `kart_tanim.py`'den üretilir; PCB Rev E'den beri elle düzenlenir (KiCad'de açıp değiştirin), sonra DRC ve üretim dosyaları:
 
 ```bash
 cd kicad
@@ -170,12 +186,12 @@ export PATH=$K/MacOS:$PATH
 $PY ms51_sembol.py && $PY kicad_uret.py $K/SharedSupport/symbols
 kicad-cli sch erc -o erc.rpt ms51_kart.kicad_sch
 kicad-cli sch export netlist -o out.net ms51_kart.kicad_sch && $PY dogrula.py
-$PY pcb_uret.py $K/SharedSupport/footprints out.net && $PY yol_uret.py dsn
-java -jar freerouting-1.9.0.jar -da -dct 0 -de ms51_kart.dsn -do ms51_kart.ses -mp 100 -mt 1
-$PY yol_uret.py ses && kicad-cli pcb drc --schematic-parity --severity-all -o drc.rpt ms51_kart.kicad_pcb
+kicad-cli pcb drc --schematic-parity --severity-all -o drc.rpt ms51_kart.kicad_pcb
 $PY uretim.py
 ```
 
-Betikler KiCad 9 ile de çalışır (`/usr/share/kicad/...` yollarıyla); KiCad 9'da USB-C kalkan pini `S1` adındaydı, `kart_tanim.py`'de `SH` yazıyor.
+Şemada parça değişirse PCB'ye KiCad'de "Şemadan PCB'yi güncelle" (F8) ile aktarın. `kicad_uret.py` proje dosyasındaki PCB kurallarını ve net sınıflarını korur.
 
-Dikkat: `pcb_uret.py` ve `yol_uret.py` PCB'yi baştan yazar. KiCad'de elle değişiklik yaptıktan sonra çalıştırmayın.
+Betikler KiCad 9 ile de çalışır (`/usr/share/kicad/...` yollarıyla); KiCad 9'da USB-C kalkan pini `S1` adındaydı, `kart_tanim.py`'de `SH` yazıyor. PCB dosyası ise KiCad 10 biçiminde.
+
+Dikkat: `pcb_uret.py` ve `yol_uret.py` PCB'yi baştan yazar (Rev D yerleşimi); bu yüzden yalnızca `--rev-d` verilince çalışırlar.

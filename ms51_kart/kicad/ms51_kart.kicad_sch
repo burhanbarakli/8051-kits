@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "MS51 Geliştirme Kartı")
-		(rev "D")
+		(rev "E")
 		(comment 1 "MS51PC0AE: ICP ile bir kez bootloader, sonra USB ile yükleme"))
 	(lib_symbols
 		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
@@ -5831,7 +5831,7 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
+		(property "Footprint" "Crystal:Crystal_SMD_Abracon_ABM8AIG-4Pin_3.2x2.5mm"
 			(at 127 175.26 0)
 			(hide yes)
 			(effects
@@ -5843,8 +5843,14 @@
 			(effects
 				(font
 					(size 1.27 1.27))))
-		(property "LCSC" "C70590"
+		(property "LCSC" "C5565082"
 			(at 127 182.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27))))
+		(property "MPN" "ABM8AIG-24.000MHZ-12-2Z-T3"
+			(at 127 185.42 0)
 			(hide yes)
 			(effects
 				(font

@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-11-28T19:52:41+03:00"
+    "CreationDate": "2026-12-01T22:33:04+03:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "ms51_kart",
       "GUID": "6d733531-5f6b-4617-9274-2e6b69636164",
-      "Revision": "rev?"
+      "Revision": "E"
     },
     "Size": {
       "X": 84.1,
@@ -28,8 +28,8 @@
       "PadToTrack": 0.2,
       "TrackToTrack": 0.2,
       "MinLineWidth": 0.25,
-      "TrackToRegion": 0.3,
-      "RegionToRegion": 0.3
+      "TrackToRegion": 0.2,
+      "RegionToRegion": 0.2
     }
   ],
   "FilesAttributes": [

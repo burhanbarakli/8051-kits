@@ -1,4 +1,4 @@
-# JLCPCB sipariş dosyaları: MS51 kartı (Rev D)
+# JLCPCB sipariş dosyaları: MS51 kartı (Rev E)
 
 Bu klasördeki dosyalar `../kicad/uretim.py` ile KiCad PCB dosyasından üretilir. Elle düzenlemeyin.
 
@@ -29,7 +29,7 @@ MCU, 0.8 mm adımlı LQFP-32 kılıfında. Havyayla lehimlenebilir ama ilk kez y
    - **LED'lerin kutbu**
    - **J1 (USB-C)**
    - **Y2 (24 MHz kristal, 3225):** 1. pad (XIN) MCU'ya bakan sol alt köşede olmalı
-3. **Stok:** 17 Kasım'da 100 nF (C14663), 1k (C21190) ve yeşil LED (C72043) LCSC'de stokta değildi. JLCPCB'nin önerdiği muadilleri seçebilirsiniz; aynı kılıfta herhangi bir 100 nF, 1k ve 0603 LED olur. Rev C'de eklenenlerin (Y2 C70590, 18 pF C1647, 100k C25803, 100 Ω C22775, 1 µF C15849) stoğu kontrol edilmedi. Kristal yerine 24 MHz, 12 pF yüklü başka bir 3225 kristal olabilir; yük kapasitesi farklıysa C10/C11 = 2 × (CL − 3 pF).
+3. **Stok:** 17 Kasım'da 100 nF (C14663), 1k (C21190) ve yeşil LED (C72043) LCSC'de stokta değildi. JLCPCB'nin önerdiği muadilleri seçebilirsiniz; aynı kılıfta herhangi bir 100 nF, 1k ve 0603 LED olur. Rev C'de eklenenlerin (18 pF C1647, 100k C25803, 100 Ω C22775, 1 µF C15849) ve Rev E'nin kristalinin (Abracon ABM8AIG-24.000MHZ-12-2Z-T3, C5565082) LCSC stoğu kontrol edilmedi; kristal DigiKey'de stokta (535-13392-1-ND). Kristal yerine 24 MHz, 12 pF yüklü, pin 1-3 kristal / 2-4 GND dizilimli başka bir 3225 kristal olabilir; yük kapasitesi farklıysa C10/C11 = 2 × (CL − 3 pF).
 4. **JLCPCB çipleri programlamaz.** Kart elinize bootloader'sız gelir. Her karta bir kez Nu-Link ile bootloader yüklenir; bkz. `../BENIOKU.md`.
 
 ## Elle lehimlenecekler

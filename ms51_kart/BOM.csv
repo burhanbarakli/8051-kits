@@ -19,6 +19,6 @@ Buton,"SW1,SW2",SMD 5.1x5.1mm,C318884,2,TS-1187A-B-A-B,"SW1=RESET, SW2=USER (P3.
 Pin header 1x40,"J2,J3,J4,J5,J6,JP1",2.54mm THT,C2337,2,2.54-1*40P,"Kesilerek: 3x 1x10 (P0, P1, P3) + 1x8 (P2) + 1x5 (ICP) + 1x2 (LED jumper'i)"
 12MHz,Y1,HC-49S THT,C16369,1,X49SD12MSD2SC,"TAKILMAZ: yalnizca U2 yerine CH340G takilirsa (12 MHz kristal, 20pF yuk)"
 22pF,"C8,C9",0603,C1653,2,CL10C220JB8NNNC,"TAKILMAZ: yalnizca CH340G ile, kristal yuk kondansatorleri"
-24MHz,Y2,SMD3225-4P,C70590,1,X322524MOB4SI,"MCU kristali: XIN (P0.0) / XOUT (P0.1), 12pF yuk, +-10ppm"
+24MHz,Y2,SMD3225-4P,C5565082,1,ABM8AIG-24.000MHZ-12-2Z-T3,"Abracon; MCU kristali: XIN (P0.0) / XOUT (P0.1), 12pF yuk, +-20ppm, -40..125 C. DigiKey: 535-13392-1-ND"
 18pF,"C10,C11",0603,C1647,2,CL10C180JB8NNNC,"MCU kristali yuk kondansatorleri: 2 x (12 - ~3 pF kacak)"
 Jumper kapagi 2.54mm,(JP1),2.54mm,,1,,"JP1 icin kisa devre kapagi (herhangi bir 2.54 mm jumper). Takili: LED bagli; cikarilinca P1.2 serbest"

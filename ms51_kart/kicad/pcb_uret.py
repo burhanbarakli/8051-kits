@@ -13,6 +13,13 @@ import sys
 
 import pcbnew
 
+# Rev E'den itibaren PCB elle düzenleniyor (meslektaşın v02 yerleşimi + rev_e_duzelt.py).
+# Bu betik kartı Rev D yerleşimiyle baştan yazar; yalnızca bilerek --rev-d ile çalışır.
+if '--rev-d' not in sys.argv:
+    raise SystemExit(f'{__file__}: PCB Rev E\'den beri elle düzenleniyor; bu betik onu siler. '
+                     'Gerçekten Rev D yerleşimine dönmek için --rev-d ekleyin.')
+sys.argv.remove('--rev-d')
+
 from kart_tanim import PARTS, TAKILMAZ
 from kicad_uret import PROJECT, child, children, parse, uid
 

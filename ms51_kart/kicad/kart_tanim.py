@@ -1,7 +1,8 @@
-"""MS51 geliştirme kartı (Rev D): parça ve bağlantı tanımı.
+"""MS51 geliştirme kartı (Rev E): parça ve bağlantı tanımı.
 
-Tek kaynak budur. ms51_sembol.py MCU sembolünü, kicad_uret.py şemayı, pcb_uret.py
-PCB'yi bu dosyadan üretir; ../BOM.csv ile aynı devreyi tarif eder.
+Şemanın tek kaynağı budur: ms51_sembol.py MCU sembolünü, kicad_uret.py şemayı bu dosyadan
+üretir; ../BOM.csv ile aynı devreyi tarif eder. Rev E'den itibaren PCB elle düzenlenir
+(ms51_kart.kicad_pcb); pcb_uret.py ve yol_uret.py yalnızca Rev D'ye kadar kullanıldı.
 
 Her parça: (ref, lib_id, değer, footprint, LCSC, {pin numarası: net}, (x, y) mm)
 Haritada olmayan pinler şemada "bağlantısız" (no-connect) işaretlenir.
@@ -33,6 +34,13 @@ Rev D (kullanıcı LED'i ve butonunun pinleri serbest kullanılabilsin diye):
     butona basılırsa pin GND'ye kısa devre olmasın: akım ~5 mA ile sınırlanır.
   - LED2 ile P1.2 arasına 2 pinli jumper (JP1). Kapak takılıyken LED çalışır; çıkarılınca
     P1.2 tamamen serbest kalır (giriş olarak kullanırken LED akımı çekilmez).
+
+Rev E (meslektaşın v02 düzenlemesi: parça yerleşimi ve yollar elle yeniden çizildi):
+  - Y2: DigiKey ve LCSC'de stoklu Abracon ABM8AIG-24.000MHZ-12-2Z-T3 (24 MHz, 12 pF, ±20 ppm,
+    -40..125 °C, ESR en çok 50 ohm). Pin 1-3 kristal, 2-4 GND (kapakla bağlı); KiCad'in kendi
+    ABM8AIG footprint'i ve 3B modeli kullanılır. Yük kondansatörleri yine 18 pF.
+  - MS51'de PLL yok: sistem saati doğrudan osilatörden gelir (en çok 24 MHz), CKDIV yalnızca
+    böler. 24 MHz kristal en yüksek hızı tam verir; 115200 baud = 24 MHz / (16 x 13), %0,16 hata.
 """
 
 FP_R = 'Resistor_SMD:R_0603_1608Metric'
@@ -163,8 +171,8 @@ PARTS = [
      MCU_PINS, (76.2, 185.42)),
     ('C5', 'Device:C', '100nF', FP_C, 'C14663', two('+5V', 'GND'), (127.0, 149.86)),
     ('C6', 'Device:C', '10uF', FP_C0805, 'C15850', two('+5V', 'GND'), (137.16, 149.86)),
-    # 24 MHz kristal, 12 pF yük (YXC X322524MOB4SI); 1-3 kristal, 2-4 kılıf (GND)
-    ('Y2', 'Device:Crystal_GND24', '24MHz', 'Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm', 'C70590',
+    # 24 MHz kristal, 12 pF yük (Abracon ABM8AIG-24.000MHZ-12-2Z-T3); 1-3 kristal, 2-4 GND
+    ('Y2', 'Device:Crystal_GND24', '24MHz', 'Crystal:Crystal_SMD_Abracon_ABM8AIG-4Pin_3.2x2.5mm', 'C5565082',
      {'1': 'XIN', '3': 'XOUT', '2': 'GND', '4': 'GND'}, (127.0, 175.26)),
     ('C10', 'Device:C', '18pF', FP_C, 'C1647', two('XIN', 'GND'), (116.84, 187.96)),
     ('C11', 'Device:C', '18pF', FP_C, 'C1647', two('XOUT', 'GND'), (137.16, 187.96)),
@@ -181,6 +189,11 @@ PARTS = [
     ('J4', 'Connector_Generic:Conn_01x10', 'P3', FP_HDR.format(10), 'C2337', P3_PINS, (274.32, 187.96)),
     ('J5', 'Connector_Generic:Conn_01x08', 'P2', FP_HDR.format(8), 'C2337', P2_PINS, (307.34, 185.42)),
 ]
+
+# Üretici parça kodları (şemada MPN alanı)
+MPN = {
+    'Y2': 'ABM8AIG-24.000MHZ-12-2Z-T3',
+}
 
 # Varsayılan montajda takılmayan parçalar (şemada ve PCB'de DNP, dizgi dosyalarında yok)
 TAKILMAZ = {'Y1', 'C8', 'C9'}

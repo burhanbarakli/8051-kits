@@ -16,7 +16,7 @@ import sys
 import uuid
 from pathlib import Path
 
-from kart_tanim import NOTES, PARTS, POWER_FLAGS, TAKILMAZ
+from kart_tanim import MPN, NOTES, PARTS, POWER_FLAGS, TAKILMAZ
 
 PROJECT = 'ms51_kart'
 OUT = Path(__file__).parent
@@ -141,6 +141,8 @@ def instance(ref, lib_id, value, footprint, lcsc, x, y, sym, root):
             ['uuid', uid('sym', ref)]]
     fields = [('Reference', ref), ('Value', value), ('Footprint', footprint),
               ('Datasheet', props.get('Datasheet', [0, 0, Q('~')])[2]), ('LCSC', lcsc)]
+    if ref in MPN:
+        fields.append(('MPN', MPN[ref]))
     for k, (fname, fval) in enumerate(fields):
         lp = props.get(fname)
         at = child(lp, 'at') if lp else None
@@ -199,7 +201,7 @@ def build(libdir):
 
     sch = ['kicad_sch', ['version', 20250114], ['generator', Q('eeschema')], ['generator_version', Q('9.0')],
            ['uuid', root], ['paper', Q('A3')],
-           ['title_block', ['title', Q('MS51 Geliştirme Kartı')], ['rev', Q('D')],
+           ['title_block', ['title', Q('MS51 Geliştirme Kartı')], ['rev', Q('E')],
             ['comment', 1, Q('MS51PC0AE: ICP ile bir kez bootloader, sonra USB ile yükleme')]],
            ['lib_symbols', *lib_syms.values()],
            *items,
@@ -213,10 +215,13 @@ def main():
         raise SystemExit(__doc__)
     sch, nets = build(Path(sys.argv[1]))
     (OUT / f'{PROJECT}.kicad_sch').write_text(dump(sch) + '\n', encoding='utf-8')
-    pro = {'meta': {'filename': f'{PROJECT}.kicad_pro', 'version': 3},
-           'sheets': [[sch[4][1], 'Root']],
-           'text_variables': {}}
-    (OUT / f'{PROJECT}.kicad_pro').write_text(json.dumps(pro, indent=2) + '\n', encoding='utf-8')
+    # Proje dosyası varsa korunur (PCB kuralları, net sınıfları elle düzenleniyor); yalnızca
+    # şema sayfası güncellenir.
+    pro_yolu = OUT / f'{PROJECT}.kicad_pro'
+    pro = json.loads(pro_yolu.read_text(encoding='utf-8')) if pro_yolu.exists() else \
+        {'meta': {'filename': f'{PROJECT}.kicad_pro', 'version': 3}, 'text_variables': {}}
+    pro['sheets'] = [[sch[4][1], 'Root']]
+    pro_yolu.write_text(json.dumps(pro, indent=2) + '\n', encoding='utf-8')
     (OUT / 'beklenen_netler.json').write_text(
         json.dumps({n: sorted(v) for n, v in sorted(nets.items())}, indent=1, ensure_ascii=False) + '\n',
         encoding='utf-8')
